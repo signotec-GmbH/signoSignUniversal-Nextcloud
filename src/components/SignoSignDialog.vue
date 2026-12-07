@@ -7,31 +7,31 @@
 
 			<div class="external-label">
 				<label for="recipientField">{{ recipientEmailLabel }}</label>
-				<NcTextField id="recipientField" ref="recipientRef" v-model="recipientEmail" :label-outside="true"
+				<NcTextField id="recipientField" ref="recipientRef" v-model="recipientEmail" :labelOutside="true"
 					type="email" required />
 			</div>
 
 			<NcSelect v-model="notificationLanguage" :options="availableLanguages" :clearable="false"
-				:input-label="notificationLanguageLabel" label="label" value-key="value" />
+				:inputLabel="notificationLanguageLabel" label="label" valueKey="value" />
 
 			<hr>
 
-			<NcSelect v-model="authType" :options="availableAuthTypes" :clearable="false" :input-label="authenticationLabel"
-				label="label" value-key="value" />
+			<NcSelect v-model="authType" :options="availableAuthTypes" :clearable="false" :inputLabel="authenticationLabel"
+				label="label" valueKey="value" />
 
 			<div v-if="authType.value === 'password'" class="external-label">
 				<label for="passwordField">{{ passwordLabel }}</label>
-				<NcTextField id="passwordField" v-model="password" :label-outside="true" required />
+				<NcTextField id="passwordField" v-model="password" :labelOutside="true" required />
 			</div>
 
 			<div v-if="authType.value === 'tan_sms'" class="external-label">
 				<label for="tanPhoneField">{{ tanPhoneLabel }}</label>
-				<NcTextField id="tanPhoneField" v-model="tanTarget" :label-outside="true" type="tel" required />
+				<NcTextField id="tanPhoneField" v-model="tanTarget" :labelOutside="true" type="tel" required />
 			</div>
 
 			<div v-if="authType.value === 'tan_email'" class="external-label">
 				<label for="tanMailField">{{ tanEmailLabel }}</label>
-				<NcTextField id="tanMailField" v-model="tanTarget" :label-outside="true" type="email" required />
+				<NcTextField id="tanMailField" v-model="tanTarget" :labelOutside="true" type="email" required />
 			</div>
 
 			<hr>
@@ -41,15 +41,15 @@
 				<div class="email-options__fields">
 					<div class="external-label">
 						<label for="mailSubjectField">{{ mailSubjectLabel }}</label>
-						<NcTextField id="mailSubjectField" v-model="mailSubject" :label-outside="true" />
+						<NcTextField id="mailSubjectField" v-model="mailSubject" :labelOutside="true" />
 					</div>
 					<div class="external-label">
 						<label for="mailMessageField">{{ mailMessageLabel }}</label>
-						<NcTextArea id="mailMessageField" v-model="mailMessage" :label-outside="true" :rows="5" />
+						<NcTextArea id="mailMessageField" v-model="mailMessage" :labelOutside="true" :rows="5" />
 					</div>
 					<div class="external-label">
 						<label for="mailSignatureTextField">{{ mailSignatureTextLabel }}</label>
-						<NcTextArea id="mailSignatureTextField" v-model="mailSignatureText" :label-outside="true" :rows="3" />
+						<NcTextArea id="mailSignatureTextField" v-model="mailSignatureText" :labelOutside="true" :rows="3" />
 					</div>
 				</div>
 			</details>
@@ -70,7 +70,7 @@
 
 <script lang="ts">
 import axios from '@nextcloud/axios'
-import { t, getLanguage } from '@nextcloud/l10n'
+import { getLanguage, t } from '@nextcloud/l10n'
 import { NcButton, NcModal, NcSelect, NcTextArea, NcTextField } from '@nextcloud/vue'
 
 const generateOcsUrl = (path: string) => `/ocs/v2.php${path}?format=json`
@@ -78,10 +78,10 @@ const PREFS_URL = generateOcsUrl('/apps/signotecsignosignuniversal/userprefs')
 const SETTINGS_URL = generateOcsUrl('/apps/signotecsignosignuniversal/settings')
 
 type AuthMode = 'none' | 'password' | 'tan_sms' | 'tan_email'
-type AuthOption = { label: string; value: AuthMode }
+type AuthOption = { label: string, value: AuthMode }
 
 type LangCode = 'de' | 'en' | 'fr'
-type LangOption = { label: string; value: LangCode }
+type LangOption = { label: string, value: LangCode }
 
 export default {
 	name: 'SignoSignDialog',
@@ -92,20 +92,24 @@ export default {
 		NcTextArea,
 		NcSelect,
 	},
+
 	props: {
 		title: {
 			type: String,
 			required: true,
 		},
+
 		resolve: {
 			type: Function,
 			required: true,
 		},
+
 		reject: {
 			type: Function,
 			required: true,
 		},
 	},
+
 	emits: ['resolve', 'reject', 'close'],
 	data() {
 		const userLang = getLanguage().split('-')[0] as LangCode
@@ -121,6 +125,7 @@ export default {
 			sms77ApiKeySet: false,
 		}
 	},
+
 	computed: {
 		allLanguages(): LangOption[] {
 			return [
@@ -129,6 +134,7 @@ export default {
 				{ label: t('signotecsignosignuniversal', 'French'), value: 'fr' as LangCode },
 			]
 		},
+
 		allAuthTypes(): AuthOption[] {
 			return [
 				{ label: t('signotecsignosignuniversal', 'No authentication'), value: 'none' as AuthMode },
@@ -137,75 +143,96 @@ export default {
 				{ label: t('signotecsignosignuniversal', 'TAN via email'), value: 'tan_email' as AuthMode },
 			]
 		},
+
 		notificationLanguage: {
 			get(): LangOption {
 				return this.allLanguages.find((l: LangOption) => l.value === this.notificationLanguageCode)
 					?? this.allLanguages.find((l: LangOption) => l.value === 'en')!
 			},
+
 			set(option: LangOption) {
 				this.notificationLanguageCode = option.value
 			},
 		},
+
 		authType: {
 			get(): AuthOption {
 				return this.allAuthTypes.find((o: AuthOption) => o.value === this.authTypeValue)
 					?? this.allAuthTypes[0]!
 			},
+
 			set(option: AuthOption) {
 				this.authTypeValue = option.value
 			},
 		},
+
 		availableLanguages(): LangOption[] {
 			return this.allLanguages
 		},
+
 		availableAuthTypes(): AuthOption[] {
 			if (this.sms77ApiKeySet) {
 				return this.allAuthTypes
 			}
 			return this.allAuthTypes.filter((o: AuthOption) => o.value !== 'tan_sms')
 		},
+
 		dialogTitle(): string {
 			return this.title || t('signotecsignosignuniversal', 'Request a remote signature')
 		},
+
 		notificationLanguageLabel(): string {
 			return t('signotecsignosignuniversal', 'Notification language')
 		},
+
 		authenticationLabel(): string {
 			return t('signotecsignosignuniversal', 'Authentication')
 		},
+
 		cancelLabel(): string {
 			return t('signotecsignosignuniversal', 'Cancel')
 		},
+
 		sendLabel(): string {
 			return t('signotecsignosignuniversal', 'Send')
 		},
+
 		recipientEmailLabel(): string {
 			return t('signotecsignosignuniversal', 'Recipient email')
 		},
+
 		passwordLabel(): string {
 			return t('signotecsignosignuniversal', 'Password')
 		},
+
 		tanPhoneLabel(): string {
 			return t('signotecsignosignuniversal', 'TAN phone number')
 		},
+
 		tanEmailLabel(): string {
 			return t('signotecsignosignuniversal', 'TAN email')
 		},
+
 		emailOptionsLabel(): string {
 			return t('signotecsignosignuniversal', 'Email options (optional)')
 		},
+
 		mailSubjectLabel(): string {
 			return t('signotecsignosignuniversal', 'Subject')
 		},
+
 		mailMessageLabel(): string {
 			return t('signotecsignosignuniversal', 'MailText')
 		},
+
 		mailSignatureTextLabel(): string {
 			return t('signotecsignosignuniversal', 'MailSignature')
 		},
+
 		isValidEmail(): boolean {
 			return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.recipientEmail.trim())
 		},
+
 		isSendDisabled(): boolean {
 			if (this.recipientEmail.trim() === '' || !this.isValidEmail) {
 				return true
@@ -222,6 +249,7 @@ export default {
 			return false
 		},
 	},
+
 	async mounted() {
 		try {
 			const [prefsRes, settingsRes] = await Promise.all([
@@ -243,11 +271,13 @@ export default {
 		}
 		(this.$refs.recipientRef as { focus?: () => void } | undefined)?.focus?.()
 	},
+
 	methods: {
 		onReject() {
 			this.reject?.()
 			this.$emit('close')
 		},
+
 		onResolve() {
 			axios.post(PREFS_URL, { authType: this.authType.value }).catch(() => {
 				// best-effort, don't block signing

@@ -4,7 +4,7 @@
 			{{
 				t(
 					'signotecsignosignuniversal',
-					'signotec signoSign Settings'
+					'signotec signoSign Settings',
 				)
 			}}
 		</h2>
@@ -40,11 +40,11 @@
 						:placeholder="settings.hasPassword
 							? t(
 								'signotecsignosignuniversal',
-								'Already set - only enter to change'
+								'Already set - only enter to change',
 							)
 							: t(
 								'signotecsignosignuniversal',
-								'Password required'
+								'Password required',
 							)
 							">
 
@@ -52,7 +52,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'A password is already stored. Leave empty to keep it unchanged.'
+								'A password is already stored. Leave empty to keep it unchanged.',
 							)
 						}}
 					</p>
@@ -91,7 +91,7 @@
 								{{
 									t(
 										'signotecsignosignuniversal',
-										'Webhook URL for signature updates'
+										'Webhook URL for signature updates',
 									)
 								}}
 							</h4>
@@ -102,7 +102,7 @@
 							<p v-else class="hint">
 								{{ t('signotecsignosignuniversal', 'Not set.') }}
 							</p>
-							<div :class="['status-row', settings.webhookDocumentUpdatedEndpoint === expectedWebhookUpdatedUrl ? 'status-row--ok' : 'status-row--off']">
+							<div class="status-row" :class="[settings.webhookDocumentUpdatedEndpoint === expectedWebhookUpdatedUrl ? 'status-row--ok' : 'status-row--off']">
 								<span class="status-row__icon">{{ settings.webhookDocumentUpdatedEndpoint === expectedWebhookUpdatedUrl ? '✓' : '✗' }}</span>
 								{{ t('signotecsignosignuniversal', 'Webhook URL matches expected URL') }}
 							</div>
@@ -113,7 +113,7 @@
 								{{
 									t(
 										'signotecsignosignuniversal',
-										'Webhook URL for rejected sharing cases'
+										'Webhook URL for rejected sharing cases',
 									)
 								}}
 							</h4>
@@ -124,7 +124,7 @@
 							<p v-else class="hint">
 								{{ t('signotecsignosignuniversal', 'Not set') }}
 							</p>
-							<div :class="['status-row', settings.webhookDocumentSharedClosedEndpoint === expectedWebhookSharedClosedUrl ? 'status-row--ok' : 'status-row--off']">
+							<div class="status-row" :class="[settings.webhookDocumentSharedClosedEndpoint === expectedWebhookSharedClosedUrl ? 'status-row--ok' : 'status-row--off']">
 								<span class="status-row__icon">{{ settings.webhookDocumentSharedClosedEndpoint === expectedWebhookSharedClosedUrl ? '✓' : '✗' }}</span>
 								{{ t('signotecsignosignuniversal', 'Webhook URL matches expected URL') }}
 							</div>
@@ -135,7 +135,7 @@
 							{{
 								t(
 									'signotecsignosignuniversal',
-									'Set Webhook URLs in signoSign/Universal'
+									'Set Webhook URLs in signoSign/Universal',
 								)
 							}}
 						</NcButton>
@@ -144,12 +144,12 @@
 
 				<div class="sms-status">
 					<h4>{{ t('signotecsignosignuniversal', 'SMS') }}</h4>
-					<div :class="['status-row', settings.sms77ApiKeySet ? 'status-row--ok' : 'status-row--off']">
+					<div class="status-row" :class="[settings.sms77ApiKeySet ? 'status-row--ok' : 'status-row--off']">
 						<span class="status-row__icon">{{ settings.sms77ApiKeySet ? '✓' : '✗' }}</span>
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'SMS API key configured (enables TAN via SMS)'
+								'SMS API key configured (enables TAN via SMS)',
 							)
 						}}
 					</div>
@@ -166,7 +166,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'Add signature field'
+								'Add signature field',
 							)
 						}}
 					</NcButton>
@@ -176,7 +176,7 @@
 					{{
 						t(
 							'signotecsignosignuniversal',
-							'No signature fields defined yet.'
+							'No signature fields defined yet.',
 						)
 					}}
 				</div>
@@ -189,7 +189,7 @@
 									{{
 										t(
 											'signotecsignosignuniversal',
-											'Signer'
+											'Signer',
 										)
 									}}
 								</th>
@@ -197,7 +197,7 @@
 									{{
 										t(
 											'signotecsignosignuniversal',
-											'Search text'
+											'Search text',
 										)
 									}}
 								</th>
@@ -210,7 +210,7 @@
 									{{
 										t(
 											'signotecsignosignuniversal',
-											'Height'
+											'Height',
 										)
 									}}
 								</th>
@@ -218,7 +218,7 @@
 									{{
 										t(
 											'signotecsignosignuniversal',
-											'Offset X'
+											'Offset X',
 										)
 									}}
 								</th>
@@ -226,7 +226,7 @@
 									{{
 										t(
 											'signotecsignosignuniversal',
-											'Offset Y'
+											'Offset Y',
 										)
 									}}
 								</th>
@@ -234,7 +234,7 @@
 									{{
 										t(
 											'signotecsignosignuniversal',
-											'Required'
+											'Required',
 										)
 									}}
 								</th>
@@ -242,7 +242,7 @@
 									{{
 										t(
 											'signotecsignosignuniversal',
-											'Actions'
+											'Actions',
 										)
 									}}
 								</th>
@@ -256,7 +256,7 @@
 									<input :id="`field-signer-${index}`" v-model="field.signerName" type="text"
 										:placeholder="t(
 											'signotecsignosignuniversal',
-											'e.g. John Doe'
+											'e.g. John Doe',
 										)
 											" required>
 								</td>
@@ -265,7 +265,7 @@
 									<input :id="`field-search-${index}`" v-model="field.searchText" type="text"
 										:placeholder="t(
 											'signotecsignosignuniversal',
-											'e.g. [SIGN_HERE]'
+											'e.g. [SIGN_HERE]',
 										)
 											" required>
 								</td>
@@ -297,11 +297,11 @@
 								<td class="actions-cell">
 									<button type="button" class="icon-button" :title="t(
 										'signotecsignosignuniversal',
-										'Duplicate'
+										'Duplicate',
 									)
 										" :aria-label="t(
 											'signotecsignosignuniversal',
-											'Duplicate'
+											'Duplicate',
 										)
 											" @click="duplicateSignatureField(index)">
 										<span class="icon icon-add" />
@@ -309,11 +309,11 @@
 
 									<button type="button" class="icon-button danger" :title="t(
 										'signotecsignosignuniversal',
-										'Remove'
+										'Remove',
 									)
 										" :aria-label="t(
 											'signotecsignosignuniversal',
-											'Remove'
+											'Remove',
 										)
 											" @click="removeSignatureField(index)">
 										<span class="icon icon-delete" />
@@ -341,7 +341,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'Comment when sending a request for signing'
+								'Comment when sending a request for signing',
 							)
 						}}
 					</label>
@@ -357,7 +357,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'Comment after signing'
+								'Comment after signing',
 							)
 						}}
 					</label>
@@ -373,7 +373,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'Comment when rejected'
+								'Comment when rejected',
 							)
 						}}
 					</label>
@@ -389,7 +389,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'Tag when sending a request for signing'
+								'Tag when sending a request for signing',
 							)
 						}}
 					</label>
@@ -402,7 +402,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'Tag after signing'
+								'Tag after signing',
 							)
 						}}
 					</label>
@@ -415,7 +415,7 @@
 						{{
 							t(
 								'signotecsignosignuniversal',
-								'Tag when rejected'
+								'Tag when rejected',
 							)
 						}}
 					</label>
@@ -444,27 +444,30 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import axios from '@nextcloud/axios'
 import { showError, showSuccess } from '@nextcloud/dialogs'
 import { t } from '@nextcloud/l10n'
 import { NcButton, NcSettingsSection } from '@nextcloud/vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const generateOcsUrl = (path) => `/ocs/v2.php${path}?format=json`
 
-const createSignatureFieldId = () =>
-	`signature_field_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+function createSignatureFieldId() {
+	return `signature_field_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+}
 
-const createEmptySignatureField = () => ({
-	id: createSignatureFieldId(),
-	signerName: '',
-	searchText: '',
-	width: 180,
-	height: 60,
-	offsetX: 0,
-	offsetY: 0,
-	required: false,
-})
+function createEmptySignatureField() {
+	return {
+		id: createSignatureFieldId(),
+		signerName: '',
+		searchText: '',
+		width: 180,
+		height: 60,
+		offsetX: 0,
+		offsetY: 0,
+		required: false,
+	}
+}
 
 const settings = ref({
 	url: '',
@@ -490,19 +493,13 @@ const isSettingWebhook = ref(false)
 const isDeletingSettings = ref(false)
 const savedSettingsSnapshot = ref(null)
 
-const expectedWebhookUpdatedUrl = computed(() =>
-	`${globalThis.location.origin}/ocs/v2.php/apps/signotecsignosignuniversal/webhook_updated`,
-)
+const expectedWebhookUpdatedUrl = computed(() => `${globalThis.location.origin}/ocs/v2.php/apps/signotecsignosignuniversal/webhook_updated`)
 
-const expectedWebhookSharedClosedUrl = computed(() =>
-	`${globalThis.location.origin}/ocs/v2.php/apps/signotecsignosignuniversal/webhook_shared_closed`,
-)
+const expectedWebhookSharedClosedUrl = computed(() => `${globalThis.location.origin}/ocs/v2.php/apps/signotecsignosignuniversal/webhook_shared_closed`)
 
-const hasAnySettings = computed(() =>
-	settings.value.url !== ''
+const hasAnySettings = computed(() => settings.value.url !== ''
 	|| settings.value.username !== ''
-	|| settings.value.hasPassword,
-)
+	|| settings.value.hasPassword)
 
 const friendlyConnectionError = computed(() => {
 	const err = settings.value.connectionError
@@ -541,12 +538,10 @@ const friendlyConnectionError = computed(() => {
 	return err
 })
 
-const webhooksAlreadyCorrect = computed(() =>
-	settings.value.webhookDocumentUpdatedEndpoint !== ''
+const webhooksAlreadyCorrect = computed(() => settings.value.webhookDocumentUpdatedEndpoint !== ''
 	&& settings.value.webhookDocumentUpdatedEndpoint === expectedWebhookUpdatedUrl.value
 	&& settings.value.webhookDocumentSharedClosedEndpoint !== ''
-	&& settings.value.webhookDocumentSharedClosedEndpoint === expectedWebhookSharedClosedUrl.value,
-)
+	&& settings.value.webhookDocumentSharedClosedEndpoint === expectedWebhookSharedClosedUrl.value)
 
 const hasUnsavedChanges = computed(() => {
 	if (savedSettingsSnapshot.value === null) {
@@ -555,7 +550,7 @@ const hasUnsavedChanges = computed(() => {
 	return JSON.stringify(settings.value) !== savedSettingsSnapshot.value
 })
 
-const beforeUnloadHandler = (event) => {
+function beforeUnloadHandler(event) {
 	event.preventDefault()
 }
 
@@ -571,7 +566,7 @@ onUnmounted(() => {
 	window.removeEventListener('beforeunload', beforeUnloadHandler)
 })
 
-const normalizeSignatureFields = (fields) => {
+function normalizeSignatureFields(fields) {
 	if (!Array.isArray(fields)) {
 		return []
 	}
@@ -588,34 +583,34 @@ const normalizeSignatureFields = (fields) => {
 	}))
 }
 
-const normalizeSettingsResponse = (data) => ({
-	url: data?.url || 'https://universal.signosign.com/',
-	username: data?.username ?? '',
-	password: '',
-	hasPassword: Boolean(data?.hasPassword),
-	connectionValid: Boolean(data?.connectionValid),
-	connectionError: typeof data?.connectionError === 'string' ? data.connectionError : '',
-	sms77ApiKeySet: Boolean(data?.sms77ApiKeySet),
-	webhookDocumentUpdatedEndpoint: typeof data?.webhookDocumentUpdatedEndpoint === 'string'
-		? data.webhookDocumentUpdatedEndpoint
-		: '',
-	webhookDocumentSharedClosedEndpoint: typeof data?.webhookDocumentSharedClosedEndpoint === 'string'
-		? data.webhookDocumentSharedClosedEndpoint
-		: '',
-	signatureFields: normalizeSignatureFields(data?.signatureFields),
-	commentSend: typeof data?.commentSend === 'string' ? data.commentSend : '',
-	commentSigned: typeof data?.commentSigned === 'string' ? data.commentSigned : '',
-	commentRejected: typeof data?.commentRejected === 'string' ? data.commentRejected : '',
-	tagSend: typeof data?.tagSend === 'string' ? data.tagSend : '',
-	tagSigned: typeof data?.tagSigned === 'string' ? data.tagSigned : '',
-	tagRejected: typeof data?.tagRejected === 'string' ? data.tagRejected : '',
-})
+function normalizeSettingsResponse(data) {
+	return {
+		url: data?.url || 'https://universal.signosign.com/',
+		username: data?.username ?? '',
+		password: '',
+		hasPassword: Boolean(data?.hasPassword),
+		connectionValid: Boolean(data?.connectionValid),
+		connectionError: typeof data?.connectionError === 'string' ? data.connectionError : '',
+		sms77ApiKeySet: Boolean(data?.sms77ApiKeySet),
+		webhookDocumentUpdatedEndpoint: typeof data?.webhookDocumentUpdatedEndpoint === 'string'
+			? data.webhookDocumentUpdatedEndpoint
+			: '',
+		webhookDocumentSharedClosedEndpoint: typeof data?.webhookDocumentSharedClosedEndpoint === 'string'
+			? data.webhookDocumentSharedClosedEndpoint
+			: '',
+		signatureFields: normalizeSignatureFields(data?.signatureFields),
+		commentSend: typeof data?.commentSend === 'string' ? data.commentSend : '',
+		commentSigned: typeof data?.commentSigned === 'string' ? data.commentSigned : '',
+		commentRejected: typeof data?.commentRejected === 'string' ? data.commentRejected : '',
+		tagSend: typeof data?.tagSend === 'string' ? data.tagSend : '',
+		tagSigned: typeof data?.tagSigned === 'string' ? data.tagSigned : '',
+		tagRejected: typeof data?.tagRejected === 'string' ? data.tagRejected : '',
+	}
+}
 
-const fetchSettings = async () => {
+async function fetchSettings() {
 	try {
-		const response = await axios.get(
-			generateOcsUrl('/apps/signotecsignosignuniversal/settings'),
-		)
+		const response = await axios.get(generateOcsUrl('/apps/signotecsignosignuniversal/settings'))
 
 		settings.value = normalizeSettingsResponse(response.data.ocs.data)
 		savedSettingsSnapshot.value = JSON.stringify(settings.value)
@@ -626,17 +621,15 @@ const fetchSettings = async () => {
 	}
 }
 
-const addSignatureField = () => {
+function addSignatureField() {
 	settings.value.signatureFields.push(createEmptySignatureField())
 }
 
-const setWebhookUrl = async () => {
-	const confirmed = window.confirm(
-		t(
-			'signotecsignosignuniversal',
-			'This will overwrite the webhook URLs configured in signoSign/Universal. Are you sure?',
-		),
-	)
+async function setWebhookUrl() {
+	const confirmed = window.confirm(t(
+		'signotecsignosignuniversal',
+		'This will overwrite the webhook URLs configured in signoSign/Universal. Are you sure?',
+	))
 	if (!confirmed) {
 		return
 	}
@@ -664,10 +657,8 @@ const setWebhookUrl = async () => {
 		if (responseData.alreadyConfigured) {
 			showSuccess(t('signotecsignosignuniversal', 'Webhook URLs are already configured correctly'))
 		} else {
-			showSuccess(
-				responseData.message
-				|| t('signotecsignosignuniversal', 'Webhook URLs updated successfully'),
-			)
+			showSuccess(responseData.message
+				|| t('signotecsignosignuniversal', 'Webhook URLs updated successfully'))
 		}
 
 		if (responseData.webhookUrlSaved) {
@@ -678,20 +669,18 @@ const setWebhookUrl = async () => {
 		}
 	} catch (error) {
 		console.error('Failed to set Webhook URLs', error)
-		showError(
-			error.response?.data?.ocs?.data?.error
-			|| t('signotecsignosignuniversal', 'Failed to set Webhook URLs'),
-		)
+		showError(error.response?.data?.ocs?.data?.error
+			|| t('signotecsignosignuniversal', 'Failed to set Webhook URLs'))
 	} finally {
 		isSettingWebhook.value = false
 	}
 }
 
-const removeSignatureField = (index) => {
+function removeSignatureField(index) {
 	settings.value.signatureFields.splice(index, 1)
 }
 
-const duplicateSignatureField = (index) => {
+function duplicateSignatureField(index) {
 	const field = settings.value.signatureFields[index]
 
 	settings.value.signatureFields.splice(index + 1, 0, {
@@ -700,7 +689,7 @@ const duplicateSignatureField = (index) => {
 	})
 }
 
-const saveSettings = async () => {
+async function saveSettings() {
 	if (isSaving.value) {
 		return
 	}
@@ -745,33 +734,27 @@ const saveSettings = async () => {
 		settings.value = normalizeSettingsResponse(returnedSettings)
 		savedSettingsSnapshot.value = JSON.stringify(settings.value)
 
-		showSuccess(
-			responseData.message
+		showSuccess(responseData.message
 			|| response.data?.ocs?.meta?.message
-			|| t('signotecsignosignuniversal', 'Settings saved successfully'),
-		)
+			|| t('signotecsignosignuniversal', 'Settings saved successfully'))
 	} catch (error) {
 		console.error('Failed to save settings', error)
 		console.error('Response status:', error.response?.status)
 		console.error('Response payload:', error.response?.data)
 
-		showError(
-			error.response?.data?.ocs?.data?.error
+		showError(error.response?.data?.ocs?.data?.error
 			|| error.response?.data?.ocs?.meta?.message
-			|| t('signotecsignosignuniversal', 'Failed to save settings'),
-		)
+			|| t('signotecsignosignuniversal', 'Failed to save settings'))
 	} finally {
 		isSaving.value = false
 	}
 }
 
-const deleteAllSettings = async () => {
-	const confirmed = window.confirm(
-		t(
-			'signotecsignosignuniversal',
-			'Delete all settings? This cannot be undone.',
-		),
-	)
+async function deleteAllSettings() {
+	const confirmed = window.confirm(t(
+		'signotecsignosignuniversal',
+		'Delete all settings? This cannot be undone.',
+	))
 	if (!confirmed) {
 		return
 	}
@@ -796,10 +779,8 @@ const deleteAllSettings = async () => {
 		showSuccess(t('signotecsignosignuniversal', 'All settings deleted'))
 	} catch (error) {
 		console.error('Failed to delete settings', error)
-		showError(
-			error.response?.data?.ocs?.data?.error
-			|| t('signotecsignosignuniversal', 'Failed to delete settings'),
-		)
+		showError(error.response?.data?.ocs?.data?.error
+			|| t('signotecsignosignuniversal', 'Failed to delete settings'))
 	} finally {
 		isDeletingSettings.value = false
 	}

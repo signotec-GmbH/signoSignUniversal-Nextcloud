@@ -1,18 +1,19 @@
-import { t } from '@nextcloud/l10n'
+import type { ActionContext, INode } from '@nextcloud/files'
+
 import axios from '@nextcloud/axios'
 import { showError, showSuccess } from '@nextcloud/dialogs'
 import { registerFileAction } from '@nextcloud/files'
-import type { ActionContext, INode } from '@nextcloud/files'
+import { t } from '@nextcloud/l10n'
 import { spawnDialog } from '@nextcloud/vue/functions/dialog'
-
 import SignoSignDialog from './components/SignoSignDialog.vue'
-import './styles/signo-sign-dialog.scss'
 import fileSignIcon from '../img/file-sign.svg?raw'
+
+import './styles/signo-sign-dialog.scss'
 
 type RemoteSigningDialogResult = {
 	recipientEmail: string
 	notificationLanguage: string
-	authType: { label: string; value: string }
+	authType: { label: string, value: string }
 	password: string
 	tanTarget: string
 	mailSubject: string
@@ -22,21 +23,21 @@ type RemoteSigningDialogResult = {
 
 const generateOcsUrl = (path: string) => `/ocs/v2.php${path}?format=json`
 
-const isSinglePdfSelection = (context: ActionContext): boolean => {
+function isSinglePdfSelection(context: ActionContext): boolean {
 	return context.nodes.length === 1 && context.nodes[0]?.mime === 'application/pdf'
 }
 
 const getNodeFileId = (node: INode): string | undefined => node.id
 
-const isAxiosError = (error: unknown): error is {
+function isAxiosError(error: unknown): error is {
 	response?: { data?: { ocs?: { data?: { error?: string } } } }
 	message?: string
 	request?: unknown
-} => {
+} {
 	return typeof error === 'object' && error !== null && 'response' in error
 }
 
-const extractErrorMessage = (error: unknown): string | null => {
+function extractErrorMessage(error: unknown): string | null {
 	if (!isAxiosError(error)) {
 		return null
 	}
@@ -44,37 +45,31 @@ const extractErrorMessage = (error: unknown): string | null => {
 	return error.response?.data?.ocs?.data?.error ?? null
 }
 
-const showRequestError = (error: unknown, fallbackLogLabel: string): void => {
+function showRequestError(error: unknown, fallbackLogLabel: string): void {
 	const errorMsg = extractErrorMessage(error)
 	console.error(errorMsg)
 
 	if (errorMsg === 'Username or password or baseurl not set in settings') {
-		showError(
-			t(
-				'signotecsignosignuniversal',
-				'Please check your signoSign app settings: Username, Password and Base URL must be set.',
-			),
-		)
+		showError(t(
+			'signotecsignosignuniversal',
+			'Please check your signoSign app settings: Username, Password and Base URL must be set.',
+		))
 		return
 	}
 
 	if (errorMsg?.includes('401 Unauthorized')) {
-		showError(
-			t(
-				'signotecsignosignuniversal',
-				'Invalid credentials. Please check your signoSign app settings: Username and Password must be correct.',
-			),
-		)
+		showError(t(
+			'signotecsignosignuniversal',
+			'Invalid credentials. Please check your signoSign app settings: Username and Password must be correct.',
+		))
 		return
 	}
 
 	if (errorMsg?.includes('404 Not Found')) {
-		showError(
-			t(
-				'signotecsignosignuniversal',
-				'Invalid URL. Please check your signoSign app settings: URL must be correct.',
-			),
-		)
+		showError(t(
+			'signotecsignosignuniversal',
+			'Invalid URL. Please check your signoSign app settings: URL must be correct.',
+		))
 		return
 	}
 
@@ -88,16 +83,14 @@ const showRequestError = (error: unknown, fallbackLogLabel: string): void => {
 			response: error.response?.data,
 		})
 
-		showError(
-			t('signotecsignosignuniversal', 'Network error') + ': ' + error.message,
-		)
+		showError(t('signotecsignosignuniversal', 'Network error') + ': ' + error.message)
 		return
 	}
 
 	showError(t('signotecsignosignuniversal', 'Unknown error'))
 }
 
-const openRemoteSigningDialog = async (): Promise<RemoteSigningDialogResult> => {
+async function openRemoteSigningDialog(): Promise<RemoteSigningDialogResult> {
 	return await new Promise<RemoteSigningDialogResult>((resolve) => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		spawnDialog(SignoSignDialog as any, {
@@ -108,7 +101,7 @@ const openRemoteSigningDialog = async (): Promise<RemoteSigningDialogResult> => 
 	})
 }
 
-const signFileLocally = async (node: INode): Promise<boolean> => {
+async function signFileLocally(node: INode): Promise<boolean> {
 	const fileId = getNodeFileId(node)
 	if (!fileId) {
 		showError(t('signotecsignosignuniversal', 'No file ID found'))
@@ -136,11 +129,9 @@ const signFileLocally = async (node: INode): Promise<boolean> => {
 			window.open(viewerUrl, '_blank', 'noopener')
 		}
 
-		showSuccess(
-			t('signotecsignosignuniversal', 'Signing request sent successfully')
+		showSuccess(t('signotecsignosignuniversal', 'Signing request sent successfully')
 			+ ': '
-			+ String(node.basename ?? ''),
-		)
+			+ String(node.basename ?? ''))
 		return true
 	} catch (error) {
 		console.error(error)
@@ -149,7 +140,7 @@ const signFileLocally = async (node: INode): Promise<boolean> => {
 	}
 }
 
-const signFileRemotely = async (node: INode): Promise<boolean> => {
+async function signFileRemotely(node: INode): Promise<boolean> {
 	const fileId = getNodeFileId(node)
 	if (!fileId) {
 		showError(t('signotecsignosignuniversal', 'No file ID found'))
@@ -186,11 +177,9 @@ const signFileRemotely = async (node: INode): Promise<boolean> => {
 			},
 		)
 
-		showSuccess(
-			t('signotecsignosignuniversal', 'Signing request sent successfully')
+		showSuccess(t('signotecsignosignuniversal', 'Signing request sent successfully')
 			+ ': '
-			+ String(node.basename ?? ''),
-		)
+			+ String(node.basename ?? ''))
 		return true
 	} catch (error) {
 		showRequestError(error, 'Failed to send file for remote signing')

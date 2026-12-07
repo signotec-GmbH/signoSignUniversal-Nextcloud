@@ -95,6 +95,9 @@ final class WebhookController extends OCSController {
 		], Http::STATUS_BAD_REQUEST);
 	}
 
+	/**
+	 * @psalm-return DataResponse<200|400|403|500, array<string, mixed>, array<never, never>>
+	 */
 	private function handleViewerIndexWebhook(string $documentId, mixed $viewerIndex): DataResponse {
 		$viewerIndexObj = is_string($viewerIndex) ? json_decode($viewerIndex, true) : null;
 		$sourceTimestamp = $this->extractWebhookTimestamp();
@@ -182,6 +185,7 @@ final class WebhookController extends OCSController {
 
 	/**
 	 * @param array<string, mixed> $sharingcase
+	 * @psalm-return DataResponse<200|400|403|500, array<string, mixed>, array<never, never>>
 	 */
 	private function handleSharingcaseWebhook(string $documentId, array $sharingcase): DataResponse {
 		$sharingcaseId = $sharingcase['SharinCaseId'];

@@ -10,7 +10,7 @@ EXCLUDES = \
   src tests translationfiles screenshots scripts temp \
   translationtool.phar CLAUDE.md Makefile psalm.xml \
   package.json package-lock.json composer.json composer.lock \
-  tsconfig.json stylelint.config.cjs vite.config.ts
+  tsconfig.json stylelint.config.cjs vite.config.ts eslint.config.js
 
 TAR_EXCLUDES  = $(foreach e,$(EXCLUDES),--exclude="./$e") --exclude="./*.phar" --exclude="./.*"
 RSYNC_EXCLUDES = $(foreach e,$(EXCLUDES),--exclude="$e") --exclude="*.phar" --exclude=".*" --exclude="appinfo/signature.json"
