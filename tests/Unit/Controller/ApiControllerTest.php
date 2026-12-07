@@ -583,7 +583,7 @@ class ApiControllerTest extends TestCase {
 		string $authType,
 		string $locale,
 	): void {
-		$this->request->expects(self::exactly(7))
+		$this->request->expects(self::exactly(10))
 			->method('getParam')
 			->willReturnMap([
 				['fileId', null, $fileId],
@@ -593,6 +593,9 @@ class ApiControllerTest extends TestCase {
 				['tanTarget', '', $tanTarget],
 				['authType', '', $authType],
 				['locale', 'de', $locale],
+				['mailSubject', '', ''],
+				['mailMessage', '', ''],
+				['mailSignatureText', '', ''],
 			]);
 	}
 

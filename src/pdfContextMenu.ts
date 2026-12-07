@@ -59,7 +59,7 @@ const extractErrorMessage = (error: unknown): string | null => {
 const showRequestError = (error: unknown, fallbackLogLabel: string): void => {
 	const errorMsg = extractErrorMessage(error)
 	console.error(errorMsg)
- 
+
 	if (errorMsg === 'Username or password or baseurl not set in settings') {
 		showError(
 			t(

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - unreleased
+
+### Changed
+
+- Updated dependencies within Nextcloud 32 compatible ranges (`@nextcloud/vue` 9.11, `@nextcloud/dialogs` 7.5, `@nextcloud/files` 3.13, `vue` 3.5.47, `nextcloud/coding-standard` 1.5)
+
+### Security
+
+- Fixed npm audit findings in bundled dependencies (`minimatch` via `webdav`, `axios`)
+
+### Added
+
+- PHPUnit workflow in CI; unit tests run standalone (no Nextcloud server needed)
+
 ## [1.1.0] - 22.04.2026
 
 ### Added

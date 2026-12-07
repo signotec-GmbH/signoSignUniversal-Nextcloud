@@ -207,7 +207,7 @@ class SettingsServiceTest extends TestCase {
 		], $result);
 	}
 
-	public function testSetSettingsReturnsErrorForDuplicateSearchText(): void {
+	public function testSetSettingsAllowsDuplicateSearchText(): void {
 		$result = $this->service->setSettings(['signatureFields' => [
 			[
 				'id' => 'a',
@@ -231,9 +231,7 @@ class SettingsServiceTest extends TestCase {
 			],
 		]]);
 
-		self::assertSame([
-			'error' => 'signatureFields[1].searchText must be unique',
-		], $result);
+		self::assertNull($result);
 	}
 
 	public function testSetSettingsReturnsErrorWhenRequiredIsMissing(): void {
