@@ -15,6 +15,7 @@ use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\OCSController;
 use OCP\IRequest;
+use OCP\IUserManager;
 use OCP\L10N\IFactory;
 use Psr\Log\LoggerInterface;
 
@@ -32,6 +33,7 @@ final class WebhookController extends OCSController {
 		private PendingWebhookService $pendingWebhookService,
 		private LoggerInterface $logger,
 		private IFactory $l10nFactory,
+		private IUserManager $userManager,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -79,16 +81,16 @@ final class WebhookController extends OCSController {
 			return $this->handleSharingcaseWebhook($documentId, $sharingcase);
 		}
 
-		$this->logger->warning(self::LOG_PREFIX . 'unsupported webhook payload', [
-			'eventType' => $eventType,
-			'documentId' => $documentId,
-			'hasViewerIndex' => $viewerIndex !== null,
-			'hasSharingCase' => is_array($sharingcase),
-		]);
-
 		if ($viewerIndex !== null) {
 			return $this->handleViewerIndexWebhook($documentId, $viewerIndex);
 		}
+
+		$this->logger->warning(self::LOG_PREFIX . 'unsupported webhook payload', [
+			'eventType' => $eventType,
+			'documentId' => $documentId,
+			'hasViewerIndex' => false,
+			'hasSharingCase' => is_array($sharingcase),
+		]);
 
 		return new DataResponse([
 			'error' => 'Unsupported webhook payload',
@@ -150,7 +152,11 @@ final class WebhookController extends OCSController {
 			$fileId,
 			$userId,
 			null,
-			$this->l10nFactory->get('signotecsignosignuniversal')->t('locally signed'),
+			// Webhook runs without a session: translate in the file owner's language, not the server default.
+			$this->l10nFactory->get(
+				'signotecsignosignuniversal',
+				$this->l10nFactory->getUserLanguage($this->userManager->get($userId)),
+			)->t('locally signed'),
 		);
 
 		if (isset($result['error'])) {
