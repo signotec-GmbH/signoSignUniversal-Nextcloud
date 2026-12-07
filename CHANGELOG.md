@@ -5,7 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.2.0] - unreleased
+## [2.2.1] - 07.12.2026
+
+### Fixed
+
+- Escape now closes the remote signing dialog while a text field has focus
+- Local signing comment ("locally signed") is now translated into the file owner's language instead of the server default
+- No more "unsupported webhook payload" warning in the log for every local signing webhook
+
+## [2.2.0] - 07.12.2026
 
 ### Added
 

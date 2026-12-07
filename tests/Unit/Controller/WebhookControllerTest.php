@@ -12,6 +12,8 @@ use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IL10N;
 use OCP\IRequest;
+use OCP\IUser;
+use OCP\IUserManager;
 use OCP\L10N\IFactory;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -23,6 +25,7 @@ class WebhookControllerTest extends TestCase {
 	private PendingWebhookService&MockObject $pendingWebhookService;
 	private LoggerInterface&MockObject $logger;
 	private IFactory&MockObject $l10nFactory;
+	private IUserManager&MockObject $userManager;
 	private WebhookController $controller;
 
 	protected function setUp(): void {
@@ -37,6 +40,7 @@ class WebhookControllerTest extends TestCase {
 		$this->logger = $this->createMock(LoggerInterface::class);
 		$this->l10nFactory = $this->createMock(IFactory::class);
 		$this->l10nFactory->method('get')->willReturn($l10n);
+		$this->userManager = $this->createMock(IUserManager::class);
 
 		$this->controller = new WebhookController(
 			'signotecsignosignuniversal',
@@ -45,6 +49,7 @@ class WebhookControllerTest extends TestCase {
 			$this->pendingWebhookService,
 			$this->logger,
 			$this->l10nFactory,
+			$this->userManager,
 		);
 	}
 
@@ -299,9 +304,22 @@ class WebhookControllerTest extends TestCase {
 			->method('validate')
 			->willReturn(true);
 
+		$owner = $this->createMock(IUser::class);
+		$this->userManager->expects(self::once())
+			->method('get')
+			->with('john')
+			->willReturn($owner);
+		$this->l10nFactory->expects(self::once())
+			->method('getUserLanguage')
+			->with($owner)
+			->willReturn('de');
+		$this->l10nFactory->expects(self::once())
+			->method('get')
+			->with('signotecsignosignuniversal', 'de');
+
 		$this->webhookProcessingService->expects(self::once())
 			->method('downloadAndUpdateFile')
-			->with('123', 42, 'john')
+			->with('123', 42, 'john', null, 'locally signed')
 			->willReturn([
 				'message' => 'File updated successfully',
 				'documentId' => '123',
@@ -318,6 +336,9 @@ class WebhookControllerTest extends TestCase {
 				'nonce-1',
 				'2026-03-31T10:00:00+00:00',
 			);
+
+		$this->logger->expects(self::never())
+			->method('warning');
 
 		$response = $this->controller->viewerWebhook();
 

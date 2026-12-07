@@ -1,6 +1,6 @@
 <template>
 	<NcModal class="send-modal" size="large" @close="onReject">
-		<div class="send-modal-content">
+		<div class="send-modal-content" @keydown.esc="onEscape">
 			<h2 class="stc-title">
 				{{ dialogTitle }}
 			</h2>
@@ -276,6 +276,17 @@ export default {
 		onReject() {
 			this.reject?.()
 			this.$emit('close')
+		},
+
+		// NcModal ignores Escape while focus is in a text field (it handles all other cases itself);
+		// close the dialog for text fields, but let an open NcSelect dropdown handle Escape first.
+		onEscape(event: KeyboardEvent) {
+			const target = event.target as HTMLElement | null
+			const inTextField = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+			if (!inTextField || target.closest('.vs--open')) {
+				return
+			}
+			this.onReject()
 		},
 
 		onResolve() {
