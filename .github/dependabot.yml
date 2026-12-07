@@ -10,6 +10,10 @@ updates:
       time: "03:00"
       timezone: Europe/Paris
     open-pull-requests-limit: 10
+    ignore:
+      # psalm 7 reports unused-code false positives for DI-wired classes
+      - dependency-name: psalm/phar
+        update-types: [version-update:semver-major]
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -18,3 +22,10 @@ updates:
       time: "03:00"
       timezone: Europe/Paris
     open-pull-requests-limit: 10
+    ignore:
+      # vite 8 needs @nextcloud/vite-config 3 (beta only)
+      - dependency-name: vite
+        update-types: [version-update:semver-major]
+      # typescript-eslint supports TypeScript <6.1 only
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
